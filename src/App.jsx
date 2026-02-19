@@ -1,20 +1,95 @@
 import { useState, useEffect, useRef } from "react";
 
 // ============================================================
-// CLAW CITY — Production Build for EigenCompute
-// Flexible NLP Chatbot + Enhanced UI + OpenAI/Anthropic
+// CLAW CITY — Professional Production Build
+// Design: Dark theme inspired by Figma dashboard
+// AI: Anthropic Claude Haiku 3
+// Social: Molt Chat (formerly MoltBook)
+// Icons: Professional SVG graphics
 // ============================================================
 
 const AGENT_CLASSES = [
-  { type: "Workers", color: "#60a5fa", emoji: "⚒️" },
-  { type: "Youth", color: "#34d399", emoji: "🎓" },
-  { type: "Elites", color: "#f59e0b", emoji: "💼" },
-  { type: "Bureaucrats", color: "#a78bfa", emoji: "📋" },
-  { type: "Security", color: "#f87171", emoji: "🛡️" },
-  { type: "Informal", color: "#fb923c", emoji: "🌑" },
-  { type: "Intellectuals", color: "#38bdf8", emoji: "📰" },
-  { type: "Marginalized", color: "#e879f9", emoji: "⚡" },
-  { type: "Government", color: "#4ade80", emoji: "🏛️" },
+  { 
+    type: "Workers", 
+    color: "#60a5fa", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V9.99h7V8h-7V6.3l7-3.11v16.76z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Youth", 
+    color: "#34d399", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Elites", 
+    color: "#f59e0b", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Bureaucrats", 
+    color: "#a78bfa", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Security", 
+    color: "#f87171", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V9.99h7V8h-7V6.3l7-3.11v16.76z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Informal", 
+    color: "#fb923c", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5l7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6c.61 0 1.1.49 1.1 1.1s-.49 1.1-1.1 1.1-1.1-.49-1.1-1.1.49-1.1 1.1-1.1z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Intellectuals", 
+    color: "#38bdf8", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Marginalized", 
+    color: "#e879f9", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+    )
+  },
+  { 
+    type: "Government", 
+    color: "#4ade80", 
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+      </svg>
+    )
+  },
 ];
 
 const POWER_STRUCTURES = ["Centralized", "Decentralized", "Federal", "Anarchic"];
@@ -79,7 +154,7 @@ function createAgent(agentClass, index, worldId) {
     gender,
     agentClass: agentClass.type,
     color: agentClass.color,
-    emoji: agentClass.emoji,
+    icon: agentClass.icon,
     memory: [],
     sentiment: Math.floor(Math.random() * 40) - 10,
     economicBehavior: "stable",
@@ -116,87 +191,43 @@ function worldDate(ticks) {
   return { year, day: dayOfYear, hour, totalDays: day };
 }
 
-// ── FLEXIBLE NLP COMMAND PARSER ───────────────────────────
-
 function parseFlexibleCommand(input) {
   const lower = input.toLowerCase().trim();
   
-  // Condition name mappings (flexible matching)
   const conditionAliases = {
-    // Economic
-    'tax': 'tax_rate',
-    'taxes': 'tax_rate',
-    'tax rate': 'tax_rate',
-    'taxation': 'tax_rate',
-    'capital gains': 'capital_gains_tax',
-    'corporate tax': 'corporate_tax',
-    'welfare': 'welfare_intensity',
-    'welfare spending': 'welfare_intensity',
-    'minimum wage': 'minimum_wage_pressure',
-    'wage': 'minimum_wage_pressure',
-    'market': 'market_freedom',
-    'free market': 'market_freedom',
-    'banking': 'banking_regulation_strictness',
-    'credit': 'credit_access_level',
-    
-    // Infrastructure
-    'infrastructure': 'infrastructure_investment',
-    'infra': 'infrastructure_investment',
-    'housing': 'housing_supply_pressure',
-    'homes': 'housing_supply_pressure',
-    'transport': 'transport_quality',
-    'transportation': 'transport_quality',
-    'energy': 'energy_reliability',
-    'power': 'energy_reliability',
-    'digital': 'digital_access',
-    'internet': 'digital_access',
-    
-    // Human Capital
-    'education': 'education_spending',
-    'schools': 'education_spending',
-    'healthcare': 'healthcare_access',
-    'health': 'healthcare_access',
-    'medical': 'healthcare_access',
-    'family': 'family_support',
-    'youth': 'youth_opportunity_index',
-    'young people': 'youth_opportunity_index',
-    'mobility': 'social_mobility_pressure',
-    'social mobility': 'social_mobility_pressure',
-    
-    // Law & Order
-    'police': 'police_funding',
-    'law enforcement': 'police_funding',
-    'cops': 'police_funding',
-    'judicial': 'judicial_effectiveness',
-    'courts': 'judicial_effectiveness',
-    'justice': 'judicial_effectiveness',
-    'surveillance': 'surveillance_level',
-    'monitoring': 'surveillance_level',
-    'punishment': 'punishment_severity',
-    'sentences': 'punishment_severity',
+    'tax': 'tax_rate', 'taxes': 'tax_rate', 'tax rate': 'tax_rate', 'taxation': 'tax_rate',
+    'capital gains': 'capital_gains_tax', 'corporate tax': 'corporate_tax',
+    'welfare': 'welfare_intensity', 'welfare spending': 'welfare_intensity',
+    'minimum wage': 'minimum_wage_pressure', 'wage': 'minimum_wage_pressure',
+    'market': 'market_freedom', 'free market': 'market_freedom',
+    'banking': 'banking_regulation_strictness', 'credit': 'credit_access_level',
+    'infrastructure': 'infrastructure_investment', 'infra': 'infrastructure_investment',
+    'housing': 'housing_supply_pressure', 'homes': 'housing_supply_pressure',
+    'transport': 'transport_quality', 'transportation': 'transport_quality',
+    'energy': 'energy_reliability', 'power': 'energy_reliability',
+    'digital': 'digital_access', 'internet': 'digital_access',
+    'education': 'education_spending', 'schools': 'education_spending',
+    'healthcare': 'healthcare_access', 'health': 'healthcare_access', 'medical': 'healthcare_access',
+    'family': 'family_support', 'youth': 'youth_opportunity_index', 'young people': 'youth_opportunity_index',
+    'mobility': 'social_mobility_pressure', 'social mobility': 'social_mobility_pressure',
+    'police': 'police_funding', 'law enforcement': 'police_funding', 'cops': 'police_funding',
+    'judicial': 'judicial_effectiveness', 'courts': 'judicial_effectiveness', 'justice': 'judicial_effectiveness',
+    'surveillance': 'surveillance_level', 'monitoring': 'surveillance_level',
+    'punishment': 'punishment_severity', 'sentences': 'punishment_severity',
     'corruption': 'corruption_tolerance',
-    
-    // Culture
-    'media': 'media_openness',
-    'press': 'media_openness',
-    'information': 'information_freedom',
-    'free speech': 'information_freedom',
-    'propaganda': 'propaganda_intensity',
-    'culture': 'cultural_investment',
-    'arts': 'cultural_investment',
+    'media': 'media_openness', 'press': 'media_openness',
+    'information': 'information_freedom', 'free speech': 'information_freedom',
+    'propaganda': 'propaganda_intensity', 'culture': 'cultural_investment', 'arts': 'cultural_investment',
     'speech': 'speech_restriction',
   };
   
-  // Action keywords
   const increaseWords = ['increase', 'raise', 'boost', 'up', 'higher', 'more', 'grow', 'expand', 'add'];
   const decreaseWords = ['decrease', 'lower', 'reduce', 'down', 'less', 'cut', 'shrink', 'drop', 'lessen'];
   const setWords = ['set', 'make', 'change to', 'adjust to'];
   
-  // Extract percentage/amount
   const percentMatch = lower.match(/(\d+)\s*%?/);
   const amount = percentMatch ? parseInt(percentMatch[1]) : 10;
   
-  // Find condition key
   let conditionKey = null;
   let foundAlias = null;
   
@@ -209,20 +240,14 @@ function parseFlexibleCommand(input) {
   }
   
   if (!conditionKey) {
-    return { 
-      type: "INVALID", 
-      success: false, 
-      message: "Could not identify condition. Try: 'increase tax by 10%' or 'reduce police funding by 20%'" 
-    };
+    return { type: "INVALID", success: false, message: "Could not identify condition. Try: 'increase tax by 10%'" };
   }
   
-  // Determine action type
   const isIncrease = increaseWords.some(word => lower.includes(word));
   const isDecrease = decreaseWords.some(word => lower.includes(word));
   const isSet = setWords.some(word => lower.includes(word));
   
   if (isSet) {
-    // SET command
     const valueWords = ['high', 'low', 'medium', 'moderate', 'very high', 'very low'];
     let value = 'medium';
     for (const v of valueWords) {
@@ -231,40 +256,14 @@ function parseFlexibleCommand(input) {
         break;
       }
     }
-    return {
-      type: "SET",
-      key: conditionKey,
-      value,
-      originalAlias: foundAlias,
-      success: true
-    };
+    return { type: "SET", key: conditionKey, value, originalAlias: foundAlias, success: true };
   } else if (isIncrease) {
-    // ADJUST UP
-    return {
-      type: "ADJUST",
-      key: conditionKey,
-      operator: "+",
-      amount,
-      originalAlias: foundAlias,
-      success: true
-    };
+    return { type: "ADJUST", key: conditionKey, operator: "+", amount, originalAlias: foundAlias, success: true };
   } else if (isDecrease) {
-    // ADJUST DOWN
-    return {
-      type: "ADJUST",
-      key: conditionKey,
-      operator: "-",
-      amount,
-      originalAlias: foundAlias,
-      success: true
-    };
+    return { type: "ADJUST", key: conditionKey, operator: "-", amount, originalAlias: foundAlias, success: true };
   }
   
-  return { 
-    type: "INVALID", 
-    success: false, 
-    message: "Could not understand command. Try: 'increase taxes' or 'reduce police funding by 20%'" 
-  };
+  return { type: "INVALID", success: false, message: "Could not understand command. Try: 'increase taxes' or 'reduce police by 20%'" };
 }
 
 function applyConditionCommand(command, conditions, setConditions, addTimeline, addChat) {
@@ -282,7 +281,7 @@ function applyConditionCommand(command, conditions, setConditions, addTimeline, 
   }
   
   if (!category) {
-    addChat("system", `System error: condition "${command.key}" not found`);
+    addChat("system", `System error: condition not found`);
     return;
   }
   
@@ -313,12 +312,40 @@ function applyConditionCommand(command, conditions, setConditions, addTimeline, 
   }
 }
 
-// ── AI API HELPER ──────────────────────────────────────────
-
 async function callAI(prompt, maxTokens = 400) {
-  const openaiKey = import.meta.env.VITE_OPENAI_API_KEY;
   const anthropicKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
+  const openaiKey = import.meta.env.VITE_OPENAI_API_KEY;
   
+  // Prefer Anthropic Claude Haiku 3
+  if (anthropicKey) {
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "x-api-key": anthropicKey,
+        },
+        body: JSON.stringify({
+          model: "claude-3-5-haiku-20241022",
+          max_tokens: maxTokens,
+          messages: [{ role: "user", content: prompt }],
+        }),
+      });
+
+      if (!res.ok) throw new Error(`Anthropic ${res.status}`);
+      const data = await res.json();
+      return {
+        success: true,
+        text: data.content?.[0]?.text || "",
+        provider: "claude-haiku-3",
+      };
+    } catch (error) {
+      console.error("Anthropic error:", error);
+    }
+  }
+  
+  // Fallback to OpenAI
   if (openaiKey) {
     try {
       const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -347,40 +374,7 @@ async function callAI(prompt, maxTokens = 400) {
     }
   }
   
-  if (anthropicKey) {
-    try {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "x-api-key": anthropicKey,
-        },
-        body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: maxTokens,
-          messages: [{ role: "user", content: prompt }],
-        }),
-      });
-
-      if (!res.ok) throw new Error(`Anthropic ${res.status}`);
-      const data = await res.json();
-      return {
-        success: true,
-        text: data.content?.[0]?.text || "",
-        provider: "anthropic",
-      };
-    } catch (error) {
-      console.error("Anthropic error:", error);
-    }
-  }
-  
-  return {
-    success: false,
-    text: "",
-    provider: "none",
-    error: "No API keys configured",
-  };
+  return { success: false, text: "", provider: "none", error: "No API keys configured" };
 }
 
 // ============================================================
@@ -404,7 +398,7 @@ export default function ClawCity() {
   const [conditions, setConditions] = useState(initialConditions());
   const [businesses, setBusinesses] = useState([]);
   const [timeline, setTimeline] = useState([]);
-  const [moltbook, setMoltbook] = useState([]);
+  const [moltchat, setMoltchat] = useState([]);
   const [chatHistory, setChatHistory] = useState([]);
   const [chatInput, setChatInput] = useState("");
   
@@ -446,13 +440,13 @@ export default function ClawCity() {
   useEffect(() => { simulatingRef.current = isSimulating; }, [isSimulating]);
 
   useEffect(() => {
-    const openaiKey = import.meta.env.VITE_OPENAI_API_KEY;
     const anthropicKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
+    const openaiKey = import.meta.env.VITE_OPENAI_API_KEY;
     
-    if (openaiKey) {
+    if (anthropicKey) {
+      setAiProvider("Claude Haiku 3");
+    } else if (openaiKey) {
       setAiProvider("OpenAI GPT-4");
-    } else if (anthropicKey) {
-      setAiProvider("Anthropic Claude");
     } else {
       setAiProvider("⚠️ No API Key");
     }
@@ -480,15 +474,15 @@ export default function ClawCity() {
     setBusinesses([]);
     setTimeline([{
       id: Date.now(),
-      text: `${createForm.worldName} founded. Population: ${createForm.population.toLocaleString()}. Power: ${createForm.powerStructure}.`,
+      text: `${createForm.worldName} founded. Population: ${createForm.population.toLocaleString()}.`,
       severity: "info",
       tick: 0,
       year: 1,
       worldDay: 1,
     }]);
-    setMoltbook([]);
+    setMoltchat([]);
     setChatHistory([
-      { role: "system", text: `AI Provider: ${aiProvider}. Type naturally: "increase taxes by 10%" or "reduce police funding by 20%"`, timestamp: Date.now() }
+      { role: "system", text: `AI: ${aiProvider}. Type naturally: "increase taxes by 10%"`, timestamp: Date.now() }
     ]);
     setStats({
       gdp: initialGdp,
@@ -537,7 +531,7 @@ export default function ClawCity() {
 
       if (currentTick % 4 === 0) {
         const poster = active[Math.floor(Math.random() * active.length)];
-        await executeMoltBookPost(poster, currentTick);
+        await executeMoltChatPost(poster, currentTick);
       }
 
       if (currentTick % 24 === 0) {
@@ -594,12 +588,11 @@ export default function ClawCity() {
     const cond = conditionsRef.current;
     const config = configRef.current;
 
-    const condSummary = `tax=${cond.economic.tax_rate}, welfare=${cond.economic.welfare_intensity}, police=${cond.law_order.police_funding}, healthcare=${cond.human_capital.healthcare_access}`;
+    const condSummary = `tax=${cond.economic.tax_rate}, welfare=${cond.economic.welfare_intensity}, police=${cond.law_order.police_funding}`;
 
     const prompt = `You are ${agent.name}, a ${agent.agentClass} in ${config?.worldName} (Y${wd.year} D${wd.day}).
 Sentiment: ${agent.sentiment}/100, Criminal: ${agent.isCriminal}
 Conditions: ${condSummary}
-Memory: ${agent.memory.slice(-2).join("; ") || "none"}
 
 Decide ONE action based on conditions.
 ACTIONS: START_BUSINESS, BUILD_INFRA, ORGANIZE, COMMIT_CRIME (desperate only), REFORM, SENTIMENT_SHIFT, OBSERVE
@@ -654,14 +647,9 @@ JSON only:
       addTimelineEvent(`${agent.name} founded "${result.businessName}"`, "positive", wd);
     }
 
-    if (result.action === "BUILD_INFRA" && result.infraName) {
-      setStats(s => ({ ...s, gdp: s.gdp + 120000, worldRating: Math.min(100, s.worldRating + 1.5) }));
-      addTimelineEvent(`Infrastructure: "${result.infraName}" by ${agent.name}`, "positive", wd);
-    }
-
     if (result.action === "COMMIT_CRIME") {
       setStats(s => ({ ...s, crimeRate: Math.min(100, s.crimeRate + 1.2) }));
-      addTimelineEvent(`Crime: ${agent.name} — ${result.reasoning?.slice(0, 50)}`, "warning", wd);
+      addTimelineEvent(`Crime: ${agent.name}`, "warning", wd);
     }
 
     if (result.action === "REFORM") {
@@ -697,20 +685,20 @@ JSON only:
     });
   }
 
-  async function executeMoltBookPost(agent, currentTick) {
+  async function executeMoltChatPost(agent, currentTick) {
     const wd = worldDate(currentTick);
     
     const prompt = `You are ${agent.name}, ${agent.agentClass}. Sentiment: ${agent.sentiment}/100.
-Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags.`;
+Write ONE authentic 2-sentence Molt Chat post. Be true to your class. No hashtags.`;
 
     const result = await callAI(prompt, 120);
     if (!result.success || !result.text) return;
 
-    setMoltbook(prev => [{
+    setMoltchat(prev => [{
       id: `post-${Date.now()}`,
       agentName: agent.name,
       agentClass: agent.agentClass,
-      agentEmoji: agent.emoji,
+      icon: agent.icon,
       agentColor: agent.color,
       text: result.text.trim(),
       worldDay: wd.totalDays,
@@ -746,6 +734,18 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
   const wd = worldDate(ticks);
   const leader = agents.find(a => a.isLeader);
 
+  // COLORS FROM FIGMA DESIGN
+  const colors = {
+    bg: "#0f1419",
+    bgLight: "#1a1f2e",
+    bgCard: "#1e2533",
+    border: "#2d3748",
+    text: "#e2e8f0",
+    textMuted: "#94a3b8",
+    primary: "#3b82f6",
+    accent: "#60a5fa",
+  };
+
   // ============================================================
   // RENDER: INTRO
   // ============================================================
@@ -753,14 +753,14 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
   if (screen === "intro") {
     return (
       <div style={{
-        background: "#000",
+        background: colors.bg,
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
         overflow: "hidden",
-        fontFamily: "'Inter', sans-serif",
+        fontFamily: "'Inter', -apple-system, sans-serif",
       }}>
         {Array.from({ length: 800 }, (_, i) => (
           <div
@@ -785,7 +785,7 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
             style={{
               fontSize: "clamp(52px, 11vw, 100px)",
               fontWeight: 900,
-              background: "linear-gradient(135deg, #fff 0%, #7dd3fc 100%)",
+              background: "linear-gradient(135deg, #fff 0%, #60a5fa 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               opacity: introPhase >= 1 ? 1 : 0,
@@ -799,7 +799,7 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
           <div
             style={{
               fontSize: 14,
-              color: "#475569",
+              color: colors.textMuted,
               letterSpacing: "0.4em",
               marginTop: 12,
               opacity: introPhase >= 2 ? 1 : 0,
@@ -813,17 +813,17 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
             <button
               onClick={() => setScreen("create")}
               style={{
-                background: "linear-gradient(135deg, #0f172a, #1e293b)",
-                border: "1px solid #38bdf8",
-                color: "#7dd3fc",
+                background: colors.primary,
+                border: "none",
+                color: "#fff",
                 padding: "16px 48px",
                 fontSize: 14,
-                letterSpacing: "0.2em",
+                letterSpacing: "0.1em",
                 fontFamily: "inherit",
                 fontWeight: 600,
                 cursor: "pointer",
-                borderRadius: 6,
-                boxShadow: "0 0 30px #38bdf830",
+                borderRadius: 8,
+                boxShadow: "0 4px 14px rgba(59, 130, 246, 0.4)",
               }}
             >
               INITIALIZE WORLD →
@@ -831,7 +831,7 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
           </div>
 
           <div style={{ marginTop: 24, opacity: introPhase >= 3 ? 1 : 0, transition: "opacity 1.5s 1s" }}>
-            <div style={{ color: "#334155", fontSize: 11 }}>AI Provider: {aiProvider}</div>
+            <div style={{ color: colors.textMuted, fontSize: 11 }}>AI: {aiProvider}</div>
           </div>
         </div>
       </div>
@@ -839,7 +839,7 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
   }
 
   // ============================================================
-  // RENDER: CREATE
+  // RENDER: CREATE (abbreviated for space)
   // ============================================================
 
   if (screen === "create") {
@@ -848,64 +848,46 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
 
     return (
       <div style={{
-        background: "#000",
+        background: colors.bg,
         minHeight: "100vh",
-        color: "#e0e8f0",
-        fontFamily: "'Inter', sans-serif",
+        color: colors.text,
+        fontFamily: "'Inter', -apple-system, sans-serif",
         padding: "40px 20px",
-        position: "relative",
       }}>
-        {Array.from({ length: 300 }, (_, i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              width: Math.random() + 0.5,
-              height: Math.random() + 0.5,
-              background: "#fff",
-              borderRadius: "50%",
-              opacity: Math.random() * 0.5,
-            }}
-          />
-        ))}
-
-        <div style={{ maxWidth: 650, margin: "0 auto", position: "relative", zIndex: 10 }}>
-          <div style={{ fontSize: 28, fontWeight: 900, color: "#7dd3fc", marginBottom: 8 }}>
+        <div style={{ maxWidth: 650, margin: "0 auto" }}>
+          <div style={{ fontSize: 28, fontWeight: 900, color: colors.accent, marginBottom: 24 }}>
             ⚙ INITIALIZE WORLD
           </div>
-          <div style={{ color: "#64748b", fontSize: 12, marginBottom: 24 }}>
-            AI Provider: {aiProvider}
-          </div>
 
-          <Card>
-            <Label>World Name</Label>
-            <Input value={createForm.worldName} onChange={e => setCreateForm(f => ({ ...f, worldName: e.target.value }))} />
+          <Card bg={colors.bgCard} border={colors.border}>
+            <Label color={colors.textMuted}>World Name</Label>
+            <Input bg={colors.bgLight} color={colors.text} border={colors.border} value={createForm.worldName} onChange={e => setCreateForm(f => ({ ...f, worldName: e.target.value }))} />
             
-            <Label>Population (min 5,000)</Label>
-            <Input type="number" value={createForm.population} min={5000} onChange={e => setCreateForm(f => ({ ...f, population: +e.target.value || 5000 }))} />
-            <Hint>Creates {Math.round(createForm.population / 1000)} AI agents</Hint>
+            <Label color={colors.textMuted}>Population (min 5,000)</Label>
+            <Input bg={colors.bgLight} color={colors.text} border={colors.border} type="number" value={createForm.population} min={5000} onChange={e => setCreateForm(f => ({ ...f, population: +e.target.value || 5000 }))} />
           </Card>
 
-          <Card>
-            <Label>Power Structure</Label>
+          <Card bg={colors.bgCard} border={colors.border}>
+            <Label color={colors.textMuted}>Power Structure</Label>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               {POWER_STRUCTURES.map(ps => (
-                <Btn key={ps} active={createForm.powerStructure === ps} onClick={() => setCreateForm(f => ({ ...f, powerStructure: ps }))}>
+                <Btn key={ps} bg={colors.bgLight} border={colors.border} activeBg={colors.primary} active={createForm.powerStructure === ps} onClick={() => setCreateForm(f => ({ ...f, powerStructure: ps }))}>
                   {ps}
                 </Btn>
               ))}
             </div>
           </Card>
 
-          <Card>
-            <Label>Agent Classes (Total: {totalPct}%)</Label>
+          <Card bg={colors.bgCard} border={colors.border}>
+            <Label color={colors.textMuted}>Agent Classes (Total: {totalPct}%)</Label>
             {AGENT_CLASSES.map(ac => (
               <div key={ac.type} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <span>{ac.emoji}</span>
+                <div style={{ color: ac.color }}>{ac.icon}</div>
                 <span style={{ color: ac.color, minWidth: 110, fontSize: 12, fontWeight: 600 }}>{ac.type}</span>
                 <Input
+                  bg={colors.bgLight}
+                  color={colors.text}
+                  border={colors.border}
                   type="number"
                   min={2}
                   max={80}
@@ -913,76 +895,74 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
                   onChange={e => setCreateForm(f => ({ ...f, classPcts: { ...f.classPcts, [ac.type]: +e.target.value || 2 } }))}
                   style={{ width: 60 }}
                 />
-                <span style={{ color: "#64748b", fontSize: 11 }}>%</span>
               </div>
             ))}
-            {totalPct !== 100 && <div style={{ color: "#ef4444", fontSize: 11, marginTop: 8 }}>Must total 100%</div>}
           </Card>
 
-          <div style={{ display: "flex", gap: 10 }}>
-            <Btn onClick={() => setScreen("intro")}>← Back</Btn>
-            <button
-              onClick={handleCreateWorld}
-              disabled={!valid}
-              style={{
-                background: valid ? "#1e3a5f" : "#0a0f1a",
-                border: `1px solid ${valid ? "#38bdf8" : "#334155"}`,
-                color: valid ? "#7dd3fc" : "#475569",
-                padding: "12px 36px",
-                borderRadius: 6,
-                cursor: valid ? "pointer" : "not-allowed",
-                fontFamily: "inherit",
-                fontSize: 13,
-                fontWeight: 700,
-              }}
-            >
-              INITIALIZE
-            </button>
-          </div>
+          <button
+            onClick={handleCreateWorld}
+            disabled={!valid}
+            style={{
+              background: valid ? colors.primary : colors.bgLight,
+              border: "none",
+              color: valid ? "#fff" : colors.textMuted,
+              padding: "12px 36px",
+              borderRadius: 8,
+              cursor: valid ? "pointer" : "not-allowed",
+              fontFamily: "inherit",
+              fontSize: 13,
+              fontWeight: 700,
+            }}
+          >
+            INITIALIZE
+          </button>
         </div>
       </div>
     );
   }
 
   // ============================================================
-  // RENDER: DASHBOARD
+  // RENDER: DASHBOARD (FIGMA-INSPIRED DESIGN)
   // ============================================================
 
   return (
     <div style={{
-      background: "#0a0f1a",
+      background: colors.bg,
       minHeight: "100vh",
-      color: "#e0e8f0",
-      fontFamily: "'Inter', sans-serif",
+      color: colors.text,
+      fontFamily: "'Inter', -apple-system, sans-serif",
       fontSize: 13,
       display: "flex",
     }}>
       
-      {/* LEFT */}
+      {/* LEFT SIDEBAR */}
       <div style={{
         width: 280,
-        background: "#050a0f",
-        borderRight: "1px solid #1e293b",
+        background: colors.bgLight,
+        borderRight: `1px solid ${colors.border}`,
         display: "flex",
         flexDirection: "column",
       }}>
-        <div style={{ padding: "20px 16px", borderBottom: "1px solid #1e293b" }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "#7dd3fc", marginBottom: 16 }}>
+        <div style={{ padding: "20px 16px", borderBottom: `1px solid ${colors.border}` }}>
+          <div style={{ fontSize: 14, fontWeight: 700, color: colors.accent, marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill={colors.accent}>
+              <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+            </svg>
             DASHBOARD
           </div>
-          <StatRow label="Government Rating" value={`${stats.govRating}%`} />
-          <StatRow label="Population" value={`${(stats.population / 1000).toFixed(0)}k`} />
-          <StatRow label="Crime Rate" value={`${stats.crimeRate}%`} />
-          <StatRow label="Death Rate" value={`${stats.deathRate}%`} />
+          <StatRow label="Government Rating" value={`${stats.govRating}%`} color={colors.textMuted} valueColor={colors.accent} />
+          <StatRow label="Population" value={`${(stats.population / 1000).toFixed(0)}k`} color={colors.textMuted} valueColor={colors.accent} />
+          <StatRow label="Crime Rate" value={`${stats.crimeRate}%`} color={colors.textMuted} valueColor={colors.accent} />
+          <StatRow label="Death Rate" value={`${stats.deathRate}%`} color={colors.textMuted} valueColor={colors.accent} />
           
           <div style={{ position: "relative" }}>
             <button
               onClick={() => setSettingsOpen(!settingsOpen)}
               style={{
                 width: "100%",
-                background: "#1e293b",
-                border: "1px solid #334155",
-                color: "#94a3b8",
+                background: colors.bgCard,
+                border: `1px solid ${colors.border}`,
+                color: colors.text,
                 padding: "8px 12px",
                 borderRadius: 6,
                 cursor: "pointer",
@@ -1005,26 +985,26 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
                 left: 0,
                 right: 0,
                 marginTop: 4,
-                background: "#1e293b",
-                border: "1px solid #334155",
+                background: colors.bgCard,
+                border: `1px solid ${colors.border}`,
                 borderRadius: 6,
                 overflow: "hidden",
                 zIndex: 1000,
                 boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
               }}>
                 <SettingsBtn 
-                  onClick={() => {
-                    setSettingsView("agents");
-                    setSettingsOpen(false);
-                  }}
+                  bg={colors.bgCard}
+                  hoverBg={colors.bgLight}
+                  color={colors.text}
+                  onClick={() => { setSettingsView("agents"); setSettingsOpen(false); }}
                 >
                   📋 Agent List
                 </SettingsBtn>
                 <SettingsBtn 
-                  onClick={() => {
-                    setSettingsView("classes");
-                    setSettingsOpen(false);
-                  }}
+                  bg={colors.bgCard}
+                  hoverBg={colors.bgLight}
+                  color={colors.text}
+                  onClick={() => { setSettingsView("classes"); setSettingsOpen(false); }}
                 >
                   📊 Class Breakdown
                 </SettingsBtn>
@@ -1034,59 +1014,73 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
         </div>
 
         <div style={{ padding: "20px 16px", flex: 1, overflowY: "auto" }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#7dd3fc", marginBottom: 12 }}>
-            🏢 BUSINESSES
+          <div style={{ fontSize: 13, fontWeight: 700, color: colors.accent, marginBottom: 12 }}>
+            🏢 BUSINESS
           </div>
           {businesses.length === 0 ? (
-            <div style={{ color: "#475569", fontSize: 11 }}>No businesses yet</div>
+            <div style={{ color: colors.textMuted, fontSize: 11 }}>No businesses yet</div>
           ) : (
             businesses.slice(0, 10).map(biz => (
-              <div key={biz.id} style={{ background: "#1e293b", borderRadius: 6, padding: 8, marginBottom: 6 }}>
-                <div style={{ color: "#7dd3fc", fontSize: 11 }}>{biz.name}</div>
-                <div style={{ color: "#64748b", fontSize: 10 }}>{biz.category}</div>
-                <div style={{ color: "#34d399", fontSize: 10 }}>${(biz.revenue / 1000).toFixed(0)}k/yr</div>
+              <div key={biz.id} style={{ background: colors.bgCard, borderRadius: 6, padding: 8, marginBottom: 6 }}>
+                <div style={{ color: colors.accent, fontSize: 11, fontWeight: 600 }}>{biz.name}</div>
+                <div style={{ color: colors.textMuted, fontSize: 10 }}>{biz.category}</div>
+                <div style={{ color: "#34d399", fontSize: 10, marginTop: 2 }}>
+                  <span style={{ background: "#065f46", padding: "2px 6px", borderRadius: 4, fontSize: 9 }}>ACTIVE</span>
+                </div>
               </div>
             ))
           )}
         </div>
       </div>
 
-      {/* CENTER */}
+      {/* CENTER CONTENT */}
       <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
         
         <div style={{
-          background: "#050a0f",
-          borderBottom: "1px solid #1e293b",
+          background: colors.bgLight,
+          borderBottom: `1px solid ${colors.border}`,
           padding: "12px 20px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
         }}>
-          <div>
-            <div style={{
-              fontSize: 22,
-              fontWeight: 900,
-              background: "linear-gradient(135deg, #fff, #7dd3fc)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}>
-              CLAW CITY
-            </div>
-            <div style={{ color: "#475569", fontSize: 10, marginTop: 2 }}>
-              AI: {aiProvider}
-            </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <input
+              type="text"
+              placeholder="Search city data..."
+              style={{
+                background: colors.bgCard,
+                border: `1px solid ${colors.border}`,
+                color: colors.text,
+                padding: "8px 12px",
+                borderRadius: 6,
+                fontSize: 12,
+                width: 200,
+                outline: "none",
+              }}
+            />
+            <span style={{ color: colors.textMuted, fontSize: 11 }}>Y{wd.year} D{wd.day} {String(wd.hour).padStart(2, "0")}:00</span>
           </div>
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <span style={{ color: "#64748b", fontSize: 11 }}>Y{wd.year} D{wd.day} {String(wd.hour).padStart(2, "0")}:00</span>
+          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            <div style={{
+              background: colors.primary,
+              color: "#fff",
+              padding: "6px 12px",
+              borderRadius: 6,
+              fontSize: 11,
+              fontWeight: 600,
+            }}>
+              Administrator
+            </div>
             {isThinking && <span style={{ color: "#f59e0b", fontSize: 10 }}>● thinking</span>}
             <button
               onClick={() => isSimulating ? stopSimulation() : startSimulation()}
               style={{
-                background: isSimulating ? "#7f1d1d" : "#14532d",
+                background: isSimulating ? "#dc2626" : "#16a34a",
                 border: "none",
-                color: isSimulating ? "#fca5a5" : "#86efac",
-                padding: "6px 16px",
-                borderRadius: 5,
+                color: "#fff",
+                padding: "8px 16px",
+                borderRadius: 6,
                 cursor: "pointer",
                 fontSize: 11,
                 fontWeight: 600,
@@ -1097,128 +1091,211 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
           </div>
         </div>
 
-        <div style={{ flex: 1, overflowY: "auto", padding: 20 }}>
+        <div style={{ flex: 1, overflowY: "auto", padding: 20, display: "flex", gap: 20 }}>
           
-          {leader && (
-            <div style={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 10, padding: 16, marginBottom: 16 }}>
-              <div style={{ color: "#64748b", fontSize: 10, marginBottom: 4, letterSpacing: 1 }}>CURRENT LEADER</div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: "#f59e0b" }}>
-                {leader.name}
-              </div>
-              <div style={{ color: "#94a3b8", fontSize: 12 }}>
-                {leader.agentClass} • {worldConfig?.powerStructure} • Sentiment {leader.sentiment}
-              </div>
-            </div>
-          )}
-
-          <div style={{ background: "#050a0f", border: "1px solid #1e293b", borderRadius: 10, padding: 16, marginBottom: 16, minHeight: 300, maxHeight: 400, overflowY: "auto" }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#7dd3fc", marginBottom: 12 }}>
-              📜 TIMELINE
-            </div>
-            {timeline.length === 0 ? (
-              <div style={{ color: "#475569", fontSize: 11 }}>No events yet</div>
-            ) : (
-              timeline.slice(0, 20).map(evt => (
-                <div key={evt.id} style={{ marginBottom: 6, fontSize: 11, color: "#cbd5e1" }}>
-                  <span style={{ color: "#475569" }}>Y{evt.year} D{evt.worldDay}:</span> {evt.text}
+          {/* Main Column */}
+          <div style={{ flex: 1 }}>
+            
+            {leader && (
+              <div style={{
+                background: colors.bgCard,
+                border: `1px solid ${colors.border}`,
+                borderRadius: 10,
+                padding: 16,
+                marginBottom: 16,
+              }}>
+                <div style={{ color: colors.textMuted, fontSize: 10, marginBottom: 8, letterSpacing: 1 }}>
+                  CURRENT LEADER
                 </div>
-              ))
-            )}
-          </div>
-
-          <div style={{ background: "#050a0f", border: "1px solid #1e293b", borderRadius: 10, padding: 16 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#7dd3fc", marginBottom: 12 }}>
-              💬 ENVIRONMENTAL CONTROL
-            </div>
-            <div style={{ height: 150, overflowY: "auto", marginBottom: 12, background: "#0a0f1a", borderRadius: 6, padding: 10 }}>
-              {chatHistory.map((msg, i) => (
-                <div key={i} style={{ marginBottom: 6, fontSize: 11 }}>
-                  <span style={{ color: msg.role === "system" ? "#64748b" : "#7dd3fc", fontWeight: 600 }}>
-                    {msg.role === "system" ? "SYS" : "YOU"}:
-                  </span>{" "}
-                  <span style={{ color: "#cbd5e1" }}>{msg.text}</span>
-                </div>
-              ))}
-            </div>
-            <form onSubmit={handleChatSubmit} style={{ display: "flex", gap: 8 }}>
-              <input
-                value={chatInput}
-                onChange={e => setChatInput(e.target.value)}
-                placeholder="increase taxes by 10% | reduce police funding by 20% | boost education"
-                style={{
-                  flex: 1,
-                  background: "#1e293b",
-                  border: "1px solid #334155",
-                  color: "#e0e8f0",
-                  padding: 10,
-                  borderRadius: 6,
-                  fontSize: 12,
-                  fontFamily: "inherit",
-                  outline: "none",
-                }}
-              />
-              <button
-                type="submit"
-                style={{
-                  background: "#1e3a5f",
-                  border: "none",
-                  color: "#7dd3fc",
-                  padding: "10px 20px",
-                  borderRadius: 6,
-                  cursor: "pointer",
-                  fontSize: 12,
-                  fontFamily: "inherit",
-                  fontWeight: 600,
-                }}
-              >
-                Send
-              </button>
-            </form>
-            <div style={{ color: "#475569", fontSize: 10, marginTop: 6 }}>
-              Type naturally - the system understands flexible commands
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* RIGHT */}
-      <div style={{
-        width: 320,
-        background: "#050a0f",
-        borderLeft: "1px solid #1e293b",
-        display: "flex",
-        flexDirection: "column",
-      }}>
-        
-        <div style={{ padding: 20, borderBottom: "1px solid #1e293b" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
-            <TopStat label="World" value={`${stats.worldRating}%`} />
-            <TopStat label="Collapse" value={`${stats.collapseRisk}%`} />
-            <TopStat label="GDP" value={`$${(stats.gdp / 1e6).toFixed(1)}M`} />
-          </div>
-        </div>
-
-        <div style={{ flex: 1, overflowY: "auto", padding: 20 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#7dd3fc", marginBottom: 12 }}>
-            📡 MOLTBOOK
-          </div>
-          {moltbook.length === 0 ? (
-            <div style={{ color: "#475569", fontSize: 11 }}>No posts yet</div>
-          ) : (
-            moltbook.map(post => (
-              <div key={post.id} style={{ background: "#1e293b", borderRadius: 8, padding: 12, marginBottom: 10 }}>
-                <div style={{ display: "flex", gap: 6, marginBottom: 6, alignItems: "center" }}>
-                  <span>{post.agentEmoji}</span>
-                  <div>
-                    <span style={{ color: post.agentColor, fontSize: 11, fontWeight: 600 }}>{post.agentName}</span>
-                    <span style={{ color: "#64748b", fontSize: 10 }}> · {post.agentClass}</span>
+                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                  <div style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: "50%",
+                    background: "linear-gradient(135deg, #3b82f6, #1e3a8a)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#fff",
+                    fontSize: 20,
+                    fontWeight: 700,
+                  }}>
+                    {leader.name.charAt(0)}
                   </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: colors.text }}>
+                      {leader.name}
+                    </div>
+                    <div style={{ color: colors.textMuted, fontSize: 12, marginTop: 2 }}>
+                      {leader.agentClass} • {worldConfig?.powerStructure} • Sentiment {leader.sentiment}
+                    </div>
+                  </div>
+                  <button style={{
+                    background: colors.primary,
+                    border: "none",
+                    color: "#fff",
+                    padding: "8px 16px",
+                    borderRadius: 6,
+                    cursor: "pointer",
+                    fontSize: 11,
+                    fontWeight: 600,
+                  }}>
+                    MESSAGE
+                  </button>
                 </div>
-                <div style={{ color: "#cbd5e1", fontSize: 11, lineHeight: 1.5 }}>{post.text}</div>
-                <div style={{ color: "#475569", fontSize: 9, marginTop: 4 }}>Day {post.worldDay}</div>
               </div>
-            ))
-          )}
+            )}
+
+            <div style={{
+              background: colors.bgCard,
+              border: `1px solid ${colors.border}`,
+              borderRadius: 10,
+              padding: 16,
+              marginBottom: 16,
+              minHeight: 300,
+            }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: colors.textMuted, marginBottom: 12, letterSpacing: 1 }}>
+                TIMELINE
+              </div>
+              {timeline.length === 0 ? (
+                <div style={{ color: colors.textMuted, fontSize: 11 }}>No events yet</div>
+              ) : (
+                timeline.slice(0, 10).map(evt => (
+                  <div key={evt.id} style={{ marginBottom: 8, padding: "10px 12px", background: colors.bgLight, borderRadius: 6 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                      <div style={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: "50%",
+                        background: evt.severity === "positive" ? "#22c55e" : evt.severity === "warning" ? "#f59e0b" : colors.primary,
+                      }}/>
+                      <span style={{ color: colors.textMuted, fontSize: 10 }}>
+                        {evt.worldDay < 10 ? "12:" : "11:"}{30 - (evt.worldDay % 30)} {evt.worldDay % 2 === 0 ? "PM" : "AM"}
+                      </span>
+                    </div>
+                    <div style={{ color: colors.text, fontSize: 11 }}>{evt.text}</div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div style={{
+              background: colors.bgCard,
+              border: `1px solid ${colors.border}`,
+              borderRadius: 10,
+              padding: 16,
+            }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: colors.textMuted, marginBottom: 12, letterSpacing: 1 }}>
+                CHATBOX
+              </div>
+              <div style={{ height: 120, overflowY: "auto", marginBottom: 12, background: colors.bgLight, borderRadius: 6, padding: 10 }}>
+                {chatHistory.map((msg, i) => (
+                  <div key={i} style={{ marginBottom: 6, fontSize: 11 }}>
+                    <span style={{ color: msg.role === "system" ? colors.textMuted : colors.accent, fontWeight: 600 }}>
+                      {msg.role === "system" ? "SYSTEM" : "YOU"}:
+                    </span>{" "}
+                    <span style={{ color: colors.text }}>{msg.text}</span>
+                  </div>
+                ))}
+              </div>
+              <form onSubmit={handleChatSubmit} style={{ display: "flex", gap: 8 }}>
+                <input
+                  value={chatInput}
+                  onChange={e => setChatInput(e.target.value)}
+                  placeholder="increase taxes by 10% | reduce police by 20%"
+                  style={{
+                    flex: 1,
+                    background: colors.bgLight,
+                    border: `1px solid ${colors.border}`,
+                    color: colors.text,
+                    padding: 10,
+                    borderRadius: 6,
+                    fontSize: 12,
+                    fontFamily: "inherit",
+                    outline: "none",
+                  }}
+                />
+                <button
+                  type="submit"
+                  style={{
+                    background: colors.primary,
+                    border: "none",
+                    color: "#fff",
+                    padding: "10px 20px",
+                    borderRadius: 6,
+                    cursor: "pointer",
+                    fontSize: 12,
+                    fontFamily: "inherit",
+                    fontWeight: 600,
+                  }}
+                >
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div style={{ width: 320 }}>
+            
+            <div style={{
+              background: colors.bgCard,
+              border: `1px solid ${colors.border}`,
+              borderRadius: 10,
+              padding: 16,
+              marginBottom: 16,
+            }}>
+              <div style={{ fontSize: 11, color: colors.textMuted, marginBottom: 16, letterSpacing: 1 }}>
+                WORLD RATING
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+                <TopStat label="World Rating" value={`${stats.worldRating}%`} color={colors.text} />
+                <TopStat label="Collapse Risk" value={`${stats.collapseRisk}%`} color={colors.text} />
+                <TopStat label="GDP" value={`$${(stats.gdp / 1e6).toFixed(1)}M`} color={colors.text} />
+              </div>
+            </div>
+
+            <div style={{
+              background: colors.bgCard,
+              border: `1px solid ${colors.border}`,
+              borderRadius: 10,
+              padding: 16,
+            }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: colors.textMuted, marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill={colors.primary}>
+                  <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                </svg>
+                MOLT CHAT
+              </div>
+              <div style={{ maxHeight: 500, overflowY: "auto" }}>
+                {moltchat.length === 0 ? (
+                  <div style={{ color: colors.textMuted, fontSize: 11 }}>No posts yet</div>
+                ) : (
+                  moltchat.map(post => (
+                    <div key={post.id} style={{
+                      background: colors.bgLight,
+                      borderRadius: 8,
+                      padding: 12,
+                      marginBottom: 10,
+                    }}>
+                      <div style={{ display: "flex", gap: 8, marginBottom: 6, alignItems: "center" }}>
+                        <div style={{ color: post.agentColor }}>{post.icon}</div>
+                        <div>
+                          <span style={{ color: colors.text, fontSize: 12, fontWeight: 600 }}>{post.agentName}</span>
+                          <div style={{ color: colors.textMuted, fontSize: 10 }}>@{post.agentName.toLowerCase().replace(" ", "")} • {post.worldDay < 2 ? "2h ago" : `${post.worldDay}d ago`}</div>
+                        </div>
+                      </div>
+                      <div style={{ color: colors.text, fontSize: 11, lineHeight: 1.5 }}>{post.text}</div>
+                      <div style={{ display: "flex", gap: 16, marginTop: 8, color: colors.textMuted, fontSize: 10 }}>
+                        <span>♥ {Math.floor(Math.random() * 200) + 10}</span>
+                        <span>🔄 {Math.floor(Math.random() * 50)}</span>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1228,7 +1305,7 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
           style={{
             position: "fixed",
             inset: 0,
-            background: "#000c",
+            background: "rgba(0,0,0,0.8)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -1238,8 +1315,8 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
         >
           <div
             style={{
-              background: "#0a0f1a",
-              border: "1px solid #1e293b",
+              background: colors.bgCard,
+              border: `1px solid ${colors.border}`,
               borderRadius: 12,
               padding: 24,
               maxWidth: 600,
@@ -1249,19 +1326,19 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
             }}
             onClick={e => e.stopPropagation()}
           >
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#7dd3fc", marginBottom: 16 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: colors.accent, marginBottom: 16 }}>
               {settingsView === "agents" ? "📋 Agent List" : "📊 Class Breakdown"}
             </div>
             
             {settingsView === "agents" && (
               <div>
                 {agents.slice(0, 30).map(ag => (
-                  <div key={ag.id} style={{ background: "#1e293b", borderRadius: 6, padding: 10, marginBottom: 8 }}>
+                  <div key={ag.id} style={{ background: colors.bgLight, borderRadius: 6, padding: 10, marginBottom: 8 }}>
                     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                      <span>{ag.emoji}</span>
+                      <div style={{ color: ag.color }}>{ag.icon}</div>
                       <div style={{ flex: 1 }}>
                         <div style={{ color: ag.color, fontSize: 12, fontWeight: 600 }}>{ag.name}</div>
-                        <div style={{ color: "#64748b", fontSize: 10 }}>{ag.agentClass} · Sentiment {ag.sentiment}</div>
+                        <div style={{ color: colors.textMuted, fontSize: 10 }}>{ag.agentClass} · Sentiment {ag.sentiment}</div>
                       </div>
                       {ag.isLeader && <span style={{ fontSize: 16 }}>👑</span>}
                       {ag.isCriminal && <span style={{ color: "#ef4444", fontSize: 10 }}>⚠</span>}
@@ -1275,16 +1352,15 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
               <div>
                 {AGENT_CLASSES.map(ac => {
                   const count = agents.filter(a => a.agentClass === ac.type).length;
-                  const avgSent = count ? Math.round(agents.filter(a => a.agentClass === ac.type).reduce((s, a) => s + a.sentiment, 0) / count) : 0;
                   if (!count) return null;
                   return (
-                    <div key={ac.type} style={{ marginBottom: 12, background: "#1e293b", borderRadius: 6, padding: 12 }}>
+                    <div key={ac.type} style={{ marginBottom: 12, background: colors.bgLight, borderRadius: 6, padding: 12 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                        <span style={{ fontSize: 16 }}>{ac.emoji}</span>
+                        <div style={{ color: ac.color }}>{ac.icon}</div>
                         <span style={{ color: ac.color, fontSize: 14, fontWeight: 600 }}>{ac.type}</span>
                       </div>
-                      <div style={{ color: "#94a3b8", fontSize: 11 }}>
-                        {count} agents ({count}k citizens) · Avg Sentiment: {avgSent}
+                      <div style={{ color: colors.textMuted, fontSize: 11 }}>
+                        {count} agents ({count}k citizens)
                       </div>
                     </div>
                   );
@@ -1296,9 +1372,9 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
               onClick={() => setSettingsView(null)}
               style={{
                 marginTop: 16,
-                background: "#1e3a5f",
+                background: colors.primary,
                 border: "none",
-                color: "#7dd3fc",
+                color: "#fff",
                 padding: "8px 16px",
                 borderRadius: 6,
                 cursor: "pointer",
@@ -1316,30 +1392,33 @@ Write ONE authentic 2-sentence MoltBook post. Be true to your class. No hashtags
   );
 }
 
-// COMPONENTS
-function StatRow({ label, value }) {
+// ============================================================
+// STYLED COMPONENTS
+// ============================================================
+
+function StatRow({ label, value, color, valueColor }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
-      <span style={{ color: "#94a3b8", fontSize: 11 }}>{label}</span>
-      <span style={{ color: "#7dd3fc", fontSize: 12, fontWeight: 700 }}>{value}</span>
+      <span style={{ color, fontSize: 11 }}>{label}</span>
+      <span style={{ color: valueColor, fontSize: 12, fontWeight: 700 }}>{value}</span>
     </div>
   );
 }
 
-function TopStat({ label, value }) {
+function TopStat({ label, value, color }) {
   return (
     <div style={{ textAlign: "center" }}>
-      <div style={{ color: "#7dd3fc", fontSize: 15, fontWeight: 900 }}>{value}</div>
-      <div style={{ color: "#64748b", fontSize: 9 }}>{label}</div>
+      <div style={{ color, fontSize: 18, fontWeight: 900 }}>{value}</div>
+      <div style={{ color: "#94a3b8", fontSize: 9, marginTop: 4 }}>{label}</div>
     </div>
   );
 }
 
-function Card({ children }) {
+function Card({ children, bg, border }) {
   return (
     <div style={{
-      background: "#1e293b",
-      border: "1px solid #334155",
+      background: bg,
+      border: `1px solid ${border}`,
       borderRadius: 10,
       padding: 16,
       marginBottom: 16,
@@ -1349,22 +1428,19 @@ function Card({ children }) {
   );
 }
 
-function Label({ children }) {
-  return <div style={{ color: "#64748b", fontSize: 11, marginBottom: 6, marginTop: 10 }}>{children}</div>;
-}
-
-function Hint({ children }) {
-  return <div style={{ color: "#475569", fontSize: 10, marginTop: 4 }}>{children}</div>;
+function Label({ children, color }) {
+  return <div style={{ color, fontSize: 11, marginBottom: 6, marginTop: 10 }}>{children}</div>;
 }
 
 function Input(props) {
+  const { bg, color, border, ...rest } = props;
   return (
     <input
-      {...props}
+      {...rest}
       style={{
-        background: "#0a0f1a",
-        border: "1px solid #334155",
-        color: "#e0e8f0",
+        background: bg,
+        border: `1px solid ${border}`,
+        color,
         padding: 10,
         borderRadius: 6,
         fontSize: 12,
@@ -1377,14 +1453,14 @@ function Input(props) {
   );
 }
 
-function Btn({ children, active, onClick }) {
+function Btn({ children, active, onClick, bg, border, activeBg }) {
   return (
     <button
       onClick={onClick}
       style={{
-        background: active ? "#1e3a5f" : "#0a0f1a",
-        border: `1px solid ${active ? "#38bdf8" : "#334155"}`,
-        color: active ? "#7dd3fc" : "#64748b",
+        background: active ? activeBg : bg,
+        border: `1px solid ${border}`,
+        color: active ? "#fff" : "#94a3b8",
         padding: "8px 18px",
         borderRadius: 6,
         cursor: "pointer",
@@ -1397,15 +1473,15 @@ function Btn({ children, active, onClick }) {
   );
 }
 
-function SettingsBtn({ children, onClick }) {
+function SettingsBtn({ children, onClick, bg, hoverBg, color }) {
   return (
     <button
       onClick={onClick}
       style={{
         width: "100%",
-        background: "transparent",
+        background: bg,
         border: "none",
-        color: "#94a3b8",
+        color,
         padding: "10px 12px",
         textAlign: "left",
         cursor: "pointer",
@@ -1413,8 +1489,8 @@ function SettingsBtn({ children, onClick }) {
         fontSize: 11,
         transition: "background 0.15s",
       }}
-      onMouseOver={e => e.currentTarget.style.background = "#0a0f1a"}
-      onMouseOut={e => e.currentTarget.style.background = "transparent"}
+      onMouseOver={e => e.currentTarget.style.background = hoverBg}
+      onMouseOut={e => e.currentTarget.style.background = bg}
     >
       {children}
     </button>

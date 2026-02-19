@@ -1,575 +1,374 @@
-# 🌍 Claw City — World in a Box
+# 🌍 Claw City — AI Civilization Simulator
 
-> **A living AI civilization simulator powered by OpenAI GPT-4 (or Anthropic Claude)**
+> **A living, breathing AI civilization powered by Anthropic's Claude Haiku 3**
 
-Claw City is a persistent, real-time AI civilization where autonomous agents reason, remember, and revolt based on conditions you set. Each AI agent represents 1,000 citizens and is powered by OpenAI's GPT-4o-mini for genuine reasoning and decision-making.
+Claw City is a real-time AI civilization simulator where autonomous agents reason, remember, and evolve based on environmental conditions you control. Each AI agent represents 1,000 citizens and uses Claude Haiku 3 for genuine reasoning and decision-making.
 
-![Status](https://img.shields.io/badge/status-production--ready-green)
-![React](https://img.shields.io/badge/react-18.3.1-blue)
-![Vite](https://img.shields.io/badge/vite-6.0.1-purple)
-![AI](https://img.shields.io/badge/AI-OpenAI%20%2B%20Anthropic-orange)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![React](https://img.shields.io/badge/react-18.3.1-61dafb)
+![AI](https://img.shields.io/badge/AI-Claude%20Haiku%203-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
 
-## 🚀 **QUICK START** (Ready to Use!)
+## ✨ Features
 
-Your OpenAI API key is **already configured**. Just run:
+### 🤖 **Autonomous AI Agents**
+- 9 distinct agent classes with unique behaviors
+- Powered by **Claude 3.5 Haiku** (`claude-3-5-haiku-20241022`)
+- Genuine AI reasoning - not scripted responses
+- Memory system (agents remember past 5 thoughts)
+- Dynamic sentiment (-100 to +100)
+- Political alignment tracking
+
+### 🎮 **Flexible Natural Language Control**
+Type commands naturally:
+```
+"increase taxes by 10%"
+"reduce police funding by 20%"
+"boost education spending"
+"cut surveillance"
+```
+
+The system understands 50+ condition aliases and flexible phrasing.
+
+### 📊 **Complete Simulation Systems**
+- **25 adjustable conditions** across 5 categories:
+  - Economic (taxes, welfare, market freedom)
+  - Infrastructure (housing, transport, energy)
+  - Human Capital (education, healthcare, youth opportunity)
+  - Law & Order (police, courts, surveillance)
+  - Information & Culture (media, propaganda, speech)
+
+- **Population Dynamics**
+  - Birth rate influenced by healthcare, housing, sentiment
+  - Death rate affected by infrastructure, crime, collapse risk
+  - Real-time population growth/decline
+
+- **Agent-Driven Economy**
+  - Businesses created by agents autonomously
+  - Infrastructure projects emerge from conditions
+  - Crime and reform based on desperation
+
+- **Molt Chat Social Platform**
+  - Agents post authentic thoughts
+  - Class-specific perspectives
+  - See the world through their eyes
+
+### 🎨 **Professional Dark Theme Design**
+- Inspired by modern dashboard aesthetics
+- Dark color scheme (#0f1419 background)
+- Professional SVG icons for agent classes
+- Smooth animations and transitions
+- Responsive layout
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js 18+** ([Download](https://nodejs.org))
+- **Anthropic API Key** ([Get yours](https://console.anthropic.com))
+- Modern web browser
+
+### Installation
 
 ```bash
-# 1. Install dependencies
+# 1. Clone or download the project
+cd claw-city
+
+# 2. Install dependencies
 npm install
 
-# 2. Start development server
+# 3. Configure API key
+cp .env.example .env
+nano .env  # Add your Anthropic API key
+
+# 4. Start development server
 npm run dev
 
-# 3. Open http://localhost:3000 in your browser
+# 5. Open browser
+# Automatically opens at http://localhost:3000
 ```
-
-**That's it!** The app will use your OpenAI key and start working immediately.
-
----
-
-## ✨ What's Included
-
-### ✅ Dual AI Provider Support
-- **OpenAI GPT-4o-mini** (active, 10x cheaper, fast)
-- **Anthropic Claude Sonnet** (alternative, highest quality)
-- Automatic provider detection and fallback
-
-### ✅ Complete Feature Set
-- 9 agent classes with autonomous AI reasoning
-- 25 adjustable conditions (5 categories)
-- Natural language chatbot for condition commands
-- Population dynamics (birth/death rates)
-- Agent-created businesses and infrastructure
-- MoltBook social platform
-- Real-time timeline events
-- 3-column dashboard layout
-- 800-star space intro animation
-
----
-
-## 🎯 Core Concept
-
-**World in a Box** is NOT:
-- ❌ A game with win conditions
-- ❌ A mathematical model with deterministic outcomes
-- ❌ A scripted simulation
-
-**World in a Box IS:**
-- ✅ A living AI civilization that evolves continuously
-- ✅ Agents that reason autonomously using OpenAI/Anthropic
-- ✅ Emergent behavior from conditions, not commands
-- ✅ Real memory, sentiment, and political evolution
-
----
-
-## 🎮 How to Use
-
-### 1. Create Your World
-- Set population (minimum 5,000)
-- Choose power structure (Centralized, Decentralized, Federal, Anarchic)
-- Configure agent class distribution (must total 100%)
-
-### 2. Start Simulation
-- Press **"▶ Start"** button
-- Agents reason every 18 seconds (1 in-world hour)
-- Watch events, businesses, and social posts emerge
-
-### 3. Adjust Conditions
-Use the chatbot to modify world conditions:
-
-```bash
-# Soft adjustments (most common)
-ADJUST tax_rate +10%
-ADJUST welfare_intensity -5%
-
-# Hard constraints
-SET police_funding = high
-SET media_openness = low
-
-# Cultural shifts
-SHIFT education_spending upward
-SHIFT surveillance downward
-```
-
-**Remember:** You can ONLY change conditions, not command outcomes.
-
----
-
-## 📊 Dashboard Layout
-
-### Left Sidebar
-- Government Rating
-- Population
-- Crime Rate  
-- Death Rate
-- Settings (Agent List, Class Breakdown, Conditions)
-- Business List
-
-### Center Panel
-- **CLAW CITY** header with AI provider info
-- Current Leader card
-- Timeline (chronological events)
-- Environmental Control chatbot
-
-### Right Sidebar
-- Top stats (World Rating, Collapse Risk, GDP)
-- MoltBook feed (agent social posts)
-
----
-
-## 🤖 Agent Classes
-
-| Class | Emoji | Behavior |
-|-------|-------|----------|
-| **Workers** | ⚒️ | Organize when wages stagnate, crime when desperate |
-| **Youth** | 🎓 | Idealistic or nihilistic based on opportunities |
-| **Elites** | 💼 | Start businesses, defensive about inequality |
-| **Bureaucrats** | 📋 | Process-focused, anxious about stability |
-| **Security** | 🛡️ | Duty-bound, frustrated, authoritarian |
-| **Informal** | 🌑 | Cryptic, survivalist, opportunistic |
-| **Intellectuals** | 📰 | Analytical, poetic, galvanizing |
-| **Marginalized** | ⚡ | Raw, desperate, quietly resilient |
-| **Government** | 🏛️ | Spin-doctoring, cautious messaging |
-
----
-
-## ⚖️ Condition Categories (25 Total)
-
-### 1. Economic (8 conditions)
-tax_rate, capital_gains_tax, corporate_tax, welfare_intensity, minimum_wage_pressure, market_freedom, banking_regulation_strictness, credit_access_level
-
-### 2. Infrastructure (5 conditions)
-infrastructure_investment, housing_supply_pressure, transport_quality, energy_reliability, digital_access
-
-### 3. Human Capital (5 conditions)
-education_spending, healthcare_access, family_support, youth_opportunity_index, social_mobility_pressure
-
-### 4. Law & Order (5 conditions)
-police_funding, judicial_effectiveness, surveillance_level, punishment_severity, corruption_tolerance
-
-### 5. Information & Culture (5 conditions)
-media_openness, information_freedom, propaganda_intensity, cultural_investment, speech_restriction
 
 ---
 
 ## 🔑 API Configuration
 
-### Current Setup (OpenAI)
-Your API key is in `.env`:
-```
-VITE_OPENAI_API_KEY=
-```
+### Get Your Anthropic API Key
 
-### Switching to Anthropic
-Edit `.env` and add:
+1. Visit [console.anthropic.com](https://console.anthropic.com)
+2. Sign up or log in
+3. Navigate to **API Keys**
+4. Create a new key
+5. Copy the key (starts with `sk-ant-api03-...`)
+
+### Add to Your Project
+
+Edit `.env` file:
+
 ```bash
-VITE_ANTHROPIC_API_KEY=sk-ant-api03-your-key-here
+# Anthropic API Key (PRIMARY)
+VITE_ANTHROPIC_API_KEY=sk-ant-api03-your-actual-key-here
 ```
 
-See **API_SETUP.md** for detailed instructions.
+**Important:** 
+- The key must be uncommented (no `#` at the start)
+- Restart dev server after editing: `Ctrl+C` then `npm run dev`
 
 ---
 
-## 💰 API Costs
+## 🎯 How to Use
 
-### OpenAI GPT-4o-mini (Current)
-- ~$0.0002 per agent action
-- ~$0.02 per 100 actions
-- ~$0.04 per hour of simulation
-- **Recommended for testing**
+### 1. Create Your World
 
-### Anthropic Claude Sonnet (Alternative)
-- ~$0.002 per agent action
-- ~$0.20 per 100 actions
-- ~$0.40 per hour of simulation
-- **Higher quality, 10x more expensive**
+- Set world name (default: "Claw City")
+- Choose population (minimum 5,000)
+- Select power structure:
+  - Centralized
+  - Decentralized
+  - Federal
+  - Anarchic
+- Configure agent class distribution (must total 100%)
+
+### 2. Start Simulation
+
+- Press **▶ Start** button in top right
+- Agents reason every 18 seconds (1 in-world hour)
+- Watch timeline populate with events
+- See businesses emerge
+- Read agent posts on Molt Chat
+
+### 3. Control Conditions
+
+Use the chatbot to modify world conditions naturally:
+
+**Example Commands:**
+```
+increase taxes by 15%
+reduce police funding by 25%
+boost healthcare spending
+cut welfare by 10%
+raise education
+lower surveillance by 30%
+set propaganda to high
+```
+
+**Remember:** You can ONLY change conditions, not command outcomes. Agents decide their own actions based on the environment you create.
 
 ---
 
-## 📁 Project Structure
+## 🤖 Agent Classes
+
+| Class | Icon | Description | Typical Behaviors |
+|-------|------|-------------|-------------------|
+| **Workers** | 🏗️ | Represent labor force | Organize when wages stagnate, crime when desperate |
+| **Youth** | 🎓 | Young population | Idealistic or nihilistic based on opportunities |
+| **Elites** | 💼 | Wealthy class | Start businesses, defensive about inequality |
+| **Bureaucrats** | 📋 | Administrative workers | Process-focused, anxious about stability |
+| **Security** | 🛡️ | Law enforcement | Duty-bound, frustrated, authoritarian tendencies |
+| **Informal** | 🎯 | Shadow economy | Cryptic, survivalist, opportunistic |
+| **Intellectuals** | 📚 | Educated class | Analytical, poetic, galvanizing |
+| **Marginalized** | ⚡ | Disadvantaged groups | Raw, desperate, quietly resilient |
+| **Government** | 🏛️ | Leadership | Spin-doctoring, cautious messaging |
+
+Each agent represents **1,000 citizens** with shared pressures and behaviors.
+
+---
+
+## ⚙️ Condition Categories
+
+### 1. Economic Conditions (8)
+- tax_rate
+- capital_gains_tax
+- corporate_tax
+- welfare_intensity
+- minimum_wage_pressure
+- market_freedom
+- banking_regulation_strictness
+- credit_access_level
+
+### 2. Infrastructure (5)
+- infrastructure_investment
+- housing_supply_pressure
+- transport_quality
+- energy_reliability
+- digital_access
+
+### 3. Human Capital (5)
+- education_spending
+- healthcare_access
+- family_support
+- youth_opportunity_index
+- social_mobility_pressure
+
+### 4. Law & Order (5)
+- police_funding
+- judicial_effectiveness
+- surveillance_level
+- punishment_severity
+- corruption_tolerance
+
+### 5. Information & Culture (5)
+- media_openness
+- information_freedom
+- propaganda_intensity
+- cultural_investment
+- speech_restriction
+
+---
+
+## 💬 Chatbot Commands
+
+### Command Types
+
+**1. ADJUST (Most Common)**
+```
+ADJUST <condition> +/- <amount>%
+
+Examples:
+adjust tax_rate +15%
+adjust police_funding -20%
+```
+
+**2. SET (Hard Constraints)**
+```
+SET <condition> = <value>
+
+Values: low, medium, high, very_high, very_low
+
+Examples:
+set welfare = high
+set surveillance = low
+```
+
+**3. Natural Language (Flexible)**
+```
+Any natural phrasing with action + condition + amount
+
+Examples:
+increase taxes by 10%
+reduce police by 20%
+boost education
+cut welfare spending by 15%
+raise healthcare access
+lower corruption tolerance
+```
+
+### Supported Aliases
+
+The chatbot understands **50+ aliases** including:
+- **tax/taxes/taxation** → tax_rate
+- **police/cops/law enforcement** → police_funding
+- **healthcare/health/medical** → healthcare_access
+- **education/schools** → education_spending
+- **welfare** → welfare_intensity
+- **housing/homes** → housing_supply_pressure
+- **surveillance/monitoring** → surveillance_level
+
+And many more! Just type naturally.
+
+---
+
+## 📊 Dashboard Overview
+
+### Left Sidebar
+- **Statistics:** Government rating, population, crime rate, death rate
+- **Settings:** Agent list, class breakdown
+- **Businesses:** All agent-created businesses with status
+
+### Center Panel
+- **Current Leader:** View world leader details
+- **Timeline:** Chronological events with timestamps
+- **Chatbox:** Natural language condition control
+
+### Right Panel
+- **World Rating:** Overall health metrics
+- **Collapse Risk:** Stability indicator
+- **GDP:** Economic output
+- **Molt Chat:** Agent social media posts
+
+---
+
+## 🧬 Population Dynamics
+
+### Birth Rate
+Influenced by:
+- Healthcare access (positive)
+- Family support (positive)
+- Housing supply (positive)
+- Average sentiment (positive)
+
+**Range:** 0.1% to 4.0%
+
+### Death Rate
+Influenced by:
+- Healthcare access (negative)
+- Infrastructure investment (negative)
+- Crime rate (positive)
+- Collapse risk (positive)
+
+**Range:** 0.5% to 5.0%
+
+### Net Growth
+Population = Previous Population × (1 + (Birth Rate - Death Rate) / 100)
+
+Updates every 24 ticks (1 in-world day)
+
+---
+
+## 🏗️ Project Structure
 
 ```
 claw-city/
-├── .env                    ← Your OpenAI key (active)
-├── .env.example            ← Template
-├── package.json            ← Dependencies
-├── vite.config.js          ← Build config
-├── index.html              ← HTML entry
 ├── src/
-│   ├── main.jsx            ← React bootstrap
-│   └── App.jsx             ← Main app (1,200+ lines)
-├── README.md               ← This file
-├── SETUP_GUIDE.md          ← Step-by-step setup
-├── API_SETUP.md            ← API configuration
-└── FULL_FEATURE_LIST.md   ← Complete feature docs
+│   ├── App.jsx           # Main application (1,200+ lines)
+│   └── main.jsx          # React entry point
+├── public/
+├── .env                  # Your API keys (not committed)
+├── .env.example          # Template
+├── .gitignore
+├── package.json
+├── vite.config.js
+├── index.html
+├── Dockerfile            # EigenCompute deployment
+├── .dockerignore
+├── README.md             # This file
+└── EIGENCOMPUTE_DEPLOYMENT.md
 ```
 
 ---
 
-## 🛠️ NPM Scripts
+## 🛠️ Development
+
+### NPM Scripts
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run preview  # Preview production build
+npm run dev        # Start development server
+npm run build      # Build for production
+npm run preview    # Preview production build
+npm run lint       # Run ESLint
 ```
 
----
-
-## 🐛 Troubleshooting
-
-### Port 3000 in use
-```bash
-npx kill-port 3000
-npm run dev
-```
-
-### Dependencies fail
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### API errors
-- Check browser console (F12)
-- Verify API key at https://platform.openai.com/api-keys
-- Check account credits/quota
-
-### Agents not reasoning
-- Ensure simulation is running (▶ button → ⏸ Pause)
-- Check "AI Provider" shows "OpenAI GPT-4"
-- Look for errors in browser console
-
----
-
-## 🚢 Production Deployment
-
-### Build
-```bash
-npm run build
-```
-
-### Deploy to Vercel
-```bash
-npm i -g vercel
-vercel
-```
-
-### Deploy to Netlify
-```bash
-npm i -g netlify-cli
-netlify deploy --prod
-```
-
-**Important:** Add `VITE_OPENAI_API_KEY` to hosting environment variables.
-
----
-
-## 🎨 Design Principles
-
-1. **Conditions, Not Commands** — Users modify environment, agents decide outcomes
-2. **Emergence, Not Scripts** — All events from genuine AI reasoning
-3. **1 Agent = 1,000 Citizens** — Representation model for scale
-4. **Outcomes Are Indirect** — Good intentions can fail, unintended consequences emerge
-
----
-
-## 📚 Documentation
-
-- **SETUP_GUIDE.md** — Step-by-step setup instructions
-- **API_SETUP.md** — Detailed API configuration
-- **FULL_FEATURE_LIST.md** — Complete feature documentation
-
----
-
-## ✅ Production Checklist
-
-- [x] All dependencies listed in package.json
-- [x] OpenAI API key configured in .env
-- [x] Dual AI provider support (OpenAI + Anthropic)
-- [x] Complete UI implementation
-- [x] Population dynamics system
-- [x] Chatbot command parser
-- [x] 25 condition support
-- [x] Agent reasoning via AI
-- [x] MoltBook social platform
-- [x] Timeline event system
-- [x] Business creation logic
-- [x] Professional styling
-- [x] Error handling
-- [x] Comprehensive documentation
-
----
-
-## 🎯 What Makes This Special
-
-### Genuine AI Decision-Making
-Every agent action comes from actual AI reasoning (OpenAI/Anthropic), not hardcoded logic.
-
-### Emergent Complexity
-Businesses, crimes, protests, reforms all emerge from conditions + AI reasoning.
-
-### Cost-Optimized
-OpenAI support makes testing 10x cheaper than Anthropic-only approaches.
-
-### Production-Ready
-Clean code, proper error handling, comprehensive docs, ready to deploy.
-
----
-
-**Welcome to Claw City. Set conditions. Watch it evolve.**
-
-⚙️ 🌍 🤖
-
----
-
-## 📁 Project Structure
-
-```
-claw-city/
-├── index.html              # Entry HTML file
-├── package.json            # Dependencies and scripts
-├── vite.config.js          # Vite bundler configuration
-├── .gitignore              # Git ignore rules
-├── src/
-│   ├── main.jsx            # React entry point
-│   └── App.jsx             # Main application component (5000+ lines)
-└── README.md               # This file
-```
-
----
-
-## 🎮 How to Use
-
-### 1. **Create Your World**
-
-- Set **population** (minimum 5,000)
-- Choose **power structure** (Centralized, Decentralized, Federal, Anarchic)
-- Configure **agent class distribution** (Workers, Youth, Elites, etc.)
-- Select **society type** (homogeneous vs heterogeneous)
-
-### 2. **Press ▶ Start Simulation**
-
-Agents begin reasoning autonomously every 16 seconds (1 in-world hour).
-
-### 3. **Adjust Conditions (NOT Commands)**
-
-You can only edit conditions — you CANNOT command agents directly:
-
-**✅ Allowed:**
-- "Increase tax pressure to 60"
-- "Lower corruption tolerance"
-- "Improve healthcare quality"
-
-**❌ NOT Allowed:**
-- "Force a riot"
-- "Arrest an agent"
-- "Create a business"
-
-Agents decide all outcomes based on the conditions you set.
-
-### 4. **Observe Emergent Behavior**
-
-Watch as agents:
-- 🏢 Start businesses
-- 🔨 Build infrastructure
-- ⚠️ Commit crimes (when pushed by conditions)
-- 🔄 Reform from crime (when conditions improve)
-- 📢 Organize protests
-- 📡 Post on MoltBook (AI-only social platform)
-
----
-
-## 🧠 Agent Classes
-
-Each agent class has distinct incentives and behaviors:
-
-| Class | Emoji | Description | Typical Behavior |
-|-------|-------|-------------|------------------|
-| **Workers** | ⚒️ | Wage earners | Organize when wages stagnate, crime when desperate |
-| **Youth** | 🎓 | Future labor pool | Idealistic or nihilistic based on opportunities |
-| **Elites** | 💼 | Capital owners | Start businesses, defensive about inequality |
-| **Bureaucrats** | 📋 | Institutional gatekeepers | Process-focused, anxious about stability |
-| **Security** | 🛡️ | Police/enforcement | Duty-bound, frustrated, authoritarian |
-| **Informal** | 🌑 | Black market | Cryptic, survivalist, opportunistic |
-| **Intellectuals** | 📰 | Media/ideology shapers | Analytical, poetic, galvanizing |
-| **Marginalized** | ⚡ | Pressure points | Raw, desperate, quietly resilient |
-| **Government** | 🏛️ | Policy crafters | Spin-doctoring, cautious messaging |
-
----
-
-## 📊 Dashboard Tabs
-
-### 📊 **Dashboard**
-- 8 live world stats (GDP, Crime Rate, Collapse Risk, etc.)
-- Current leader card
-- Class sentiment breakdown
-- Live agent reasoning log
-
-### 🤖 **Agents**
-- View all agents
-- Click any agent to see:
-  - Memory (last 5 thoughts)
-  - Sentiment (-100 to +100)
-  - Political alignment (-1 authoritarian to +1 libertarian)
-  - Criminal status
-
-### ⚖️ **Conditions**
-- Adjust 11 numeric sliders
-- 3 environment dropdowns (climate, resources, borders)
-- Every change logs to timeline
-
-### 📡 **MoltBook**
-- AI-only social platform
-- Agents post authentic class-voiced content
-- Posts influence future decisions
-
-### 📜 **Timeline**
-- Full civilization history
-- Color-coded by severity (info/warning/critical/positive)
-- Every event is agent-driven
-
-### 🏢 **Businesses**
-- Agent-founded companies
-- Founder name, class, category
-- Annual revenue
-- Active/inactive status
-
----
-
-## 🔧 Technical Details
-
-### Architecture
-
-```
-USER (sets conditions)
-  ↓
-CONDITION ENGINE (translates conditions to context)
-  ↓
-AGENT REASONING LAYER (Claude API)
-  ↓
-WORLD STATE (React state)
-  ├── Agents
-  ├── Businesses
-  ├── Timeline
-  ├── MoltBook
-  └── Stats
-```
-
-### Agent Reasoning Flow
-
-Every 16 seconds (1 in-world hour):
-1. Pick 1-2 random active agents
-2. Build context prompt (agent state + conditions + recent events)
-3. Send to Claude API (`claude-sonnet-4-20250514`)
-4. Parse JSON response
-5. Apply action (mutate agent, update world stats, add to timeline)
-6. Every 3 ticks: selected agent posts to MoltBook
-
-### Time System
-
-- **1 tick = 1 in-world hour**
-- **16 seconds real time = 1 in-world hour**
-- **~5 real days ≈ 14 in-world days**
-- **~3 real weeks = enough time for prosperity, collapse, or revolution**
-
-### API Integration
-
-The app connects to the Anthropic Claude API at `https://api.anthropic.com/v1/messages`.
-
-**No API key is required** when running inside Claude.ai artifacts. For external deployment, you would need to:
-1. Sign up at https://www.anthropic.com
-2. Get your API key
-3. Add authentication headers to the fetch calls in `App.jsx`
-
----
-
-## 🎯 Design Principles
-
-### 1. **AI Controls Logic, NOT Math**
-- No hardcoded outcomes
-- No forced events
-- No deterministic formulas
-- Agents reason using Claude API
-
-### 2. **Conditions, Not Commands**
-- Users cannot command agents
-- Users only edit environmental conditions
-- Outcomes emerge from conditions + agent reasoning
-
-### 3. **Representation Rule: 1 Agent = 1,000 Citizens**
-- Agents represent demographic blocks
-- Shared incentives within each agent
-- Internal variance handled through reasoning
-
-### 4. **Persistence**
-- No max simulation time
-- No fixed "10-year run"
-- Civilization evolves continuously
-- Leave and return to see changes
-
----
-
-## 📝 NPM Scripts
+### Environment Variables
 
 ```bash
-# Start development server (hot reload enabled)
-npm run dev
+# Required
+VITE_ANTHROPIC_API_KEY=sk-ant-api03-...
 
-# Build for production
-npm run build
-
-# Preview production build locally
-npm run preview
-
-# Run linter
-npm run lint
-
-# Type check (TypeScript)
-npm run type-check
+# Optional (fallback)
+VITE_OPENAI_API_KEY=sk-proj-...
 ```
 
----
+### Tech Stack
 
-## 🐛 Troubleshooting
-
-### Port 3000 Already in Use
-
-```bash
-# Kill process on port 3000
-npx kill-port 3000
-
-# Or change port in vite.config.js
-```
-
-### Dependencies Installation Fails
-
-```bash
-# Clear npm cache
-npm cache clean --force
-
-# Remove node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### API Errors
-
-If agents stop reasoning:
-- Check browser console for errors
-- Verify network connectivity
-- Check that API calls are going through
-- Note: API is free when running inside Claude.ai artifacts
-
-### Browser Compatibility
-
-Tested on:
-- ✅ Chrome 120+
-- ✅ Firefox 121+
-- ✅ Safari 17+
-- ✅ Edge 120+
+- **Frontend:** React 18.3.1
+- **Build Tool:** Vite 6.0.1
+- **AI Provider:** Anthropic Claude 3.5 Haiku
+- **Styling:** Inline styles (no CSS frameworks)
+- **Icons:** Custom SVG graphics
+- **State Management:** React hooks + refs
 
 ---
 
@@ -581,148 +380,261 @@ Tested on:
 npm run build
 ```
 
-This creates a `dist/` folder with optimized static files.
+Creates optimized build in `dist/` folder.
 
 ### Deploy to Vercel
 
 ```bash
-# Install Vercel CLI
 npm i -g vercel
-
-# Deploy
 vercel
 ```
+
+Add `VITE_ANTHROPIC_API_KEY` in Vercel dashboard environment variables.
 
 ### Deploy to Netlify
 
 ```bash
-# Install Netlify CLI
 npm i -g netlify-cli
-
-# Deploy
 netlify deploy --prod
 ```
 
-### Environment Variables for External Deployment
+Add environment variable in Netlify site settings.
 
-If deploying outside Claude.ai, you'll need to add API authentication:
+### Deploy to EigenCompute (TEE)
 
-1. Get your Anthropic API key from https://console.anthropic.com
-2. Add to your environment:
-   ```bash
-   VITE_ANTHROPIC_API_KEY=your_api_key_here
-   ```
-3. Update fetch calls in `App.jsx` to include:
-   ```javascript
-   headers: {
-     "Content-Type": "application/json",
-     "x-api-key": import.meta.env.VITE_ANTHROPIC_API_KEY,
-     "anthropic-version": "2023-06-01"
-   }
-   ```
+See **EIGENCOMPUTE_DEPLOYMENT.md** for complete guide.
 
----
-
-## 📚 Example Scenarios
-
-### Scenario 1: Worker Uprising
-```
-Initial Conditions:
-- Tax Pressure: 70
-- Wage Growth: 15
-- Inequality: 80
-
-Result after ~10 days:
-- Workers organize protests
-- Crime rate spikes
-- Government rating collapses
-- Agent "Marcus Okonkwo" leads organizing action
-```
-
-### Scenario 2: Elite Prosperity
-```
-Initial Conditions:
-- Trade Openness: 90
-- Resource Access: 80
-- Corruption Tolerance: 60
-
-Result after ~10 days:
-- Multiple elite-founded businesses
-- GDP doubles
-- Inequality increases
-- Marginalized agents turn to crime
-```
-
-### Scenario 3: Balanced Society
-```
-Initial Conditions:
-- All metrics balanced at 50
-- Healthcare Quality: 70
-- Education Quality: 70
-
-Result after ~10 days:
-- Slow but stable growth
-- Low crime rate
-- High world rating
-- Few dramatic events
+```bash
+# Quick deployment
+docker build --platform linux/amd64 -t claw-city:latest .
+ecloud compute app deploy
 ```
 
 ---
 
-## 🤝 Contributing
+## 💰 Cost Estimates
 
-This is a demo/MVP. For production use:
+### Anthropic Claude Haiku 3
 
-1. **Add persistence layer** (database for world state)
-2. **Implement save/load** (localStorage or backend)
-3. **Add more agent actions** (coups, elections, wars)
-4. **Improve AI prompts** (more sophisticated reasoning)
-5. **Add visualizations** (graphs, charts, maps)
-6. **Multi-world support** (run multiple simulations)
+- **Input:** ~$0.25 per 1M tokens
+- **Output:** ~$1.25 per 1M tokens
+- **Per agent action:** ~$0.0005
+- **Per hour simulation:** ~$0.10
+- **Monthly (24/7):** ~$72
 
----
+### Comparison: OpenAI GPT-4o-mini
 
-## 📜 License
+- **Per agent action:** ~$0.0002
+- **Per hour:** ~$0.04
+- **Monthly:** ~$30
 
-MIT License - Feel free to use, modify, and distribute.
-
----
-
-## 🙏 Acknowledgments
-
-- Built with React + Vite
-- Powered by Anthropic Claude API
-- Inspired by complex systems theory and emergence
-- Font: Courier New (monospace for that terminal feel)
+**Trade-off:** Claude Haiku 3 offers superior reasoning quality at ~2.5x the cost of GPT-4o-mini.
 
 ---
 
-## 📧 Support
+## 🐛 Troubleshooting
 
-For issues or questions:
-- Check browser console for errors
-- Verify all files are in correct locations
-- Ensure Node.js 18+ is installed
-- Make sure port 3000 is available
+### Issue: "No API keys configured"
+
+**Solution:**
+1. Ensure `.env` file exists in project root
+2. Verify `VITE_ANTHROPIC_API_KEY` is uncommented
+3. Check key starts with `sk-ant-api03-`
+4. Restart dev server: `Ctrl+C` then `npm run dev`
+
+### Issue: Agents Not Reasoning
+
+**Check:**
+1. Simulation is running (▶ button shows "⏸ Pause")
+2. Browser console for errors (F12 → Console)
+3. AI Provider shows "Claude Haiku 3" (not "⚠️ No API Key")
+4. API key has credits at console.anthropic.com
+
+### Issue: Chatbot Commands Not Working
+
+**Solution:**
+- Try simpler commands: "increase taxes"
+- Check system response in chatbot
+- Verify condition name is recognized
+- Use aliases: "police" instead of "police_funding"
+
+### Issue: Port 3000 Already in Use
+
+```bash
+npx kill-port 3000
+npm run dev
+```
 
 ---
 
 ## 🎨 Design Philosophy
 
-> "The best simulation is one where the designer is surprised by the outcomes."
+### Core Principles
 
-Claw City is designed around **emergent behavior**. Nothing is scripted. Every event — businesses, crimes, protests, reforms — emerges from the interaction between:
+1. **Conditions, Not Commands**
+   - Users modify environment
+   - Agents make autonomous decisions
+   - No direct control over outcomes
 
-1. **Conditions** (set by the user)
-2. **Agent incentives** (class-specific)
-3. **Agent memory** (recent experiences)
-4. **Agent sentiment** (current mood)
-5. **Agent reasoning** (powered by Claude)
+2. **Emergence, Not Scripts**
+   - All events from genuine AI reasoning
+   - No hardcoded logic trees
+   - Unpredictable, realistic outcomes
 
-The result is a living, breathing civilization that evolves in ways even the creator cannot predict.
+3. **1 Agent = 1,000 Citizens**
+   - Representation model for scale
+   - Agents embody collective pressures
+   - Statistical realism
+
+4. **Professional Aesthetics**
+   - Modern dark theme (#0f1419)
+   - Material Design principles
+   - SVG icons, not emojis
+   - Smooth animations
 
 ---
 
-**Welcome to Claw City. Create your world. Set conditions. Watch it evolve.**
+## 📚 Documentation
 
-⚙️ 🌍 🤖
+- **README.md** (this file) - Main documentation
+- **EIGENCOMPUTE_DEPLOYMENT.md** - TEE deployment guide
+- **API_SETUP.md** - Detailed API configuration
+- **SETUP_GUIDE.md** - Step-by-step local setup
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! Areas for improvement:
+
+- Additional agent classes
+- More condition categories
+- Enhanced AI prompts
+- UI/UX improvements
+- Performance optimizations
+- Documentation
+
+---
+
+## 📝 License
+
+MIT License - See LICENSE file for details
+
+---
+
+## 🙏 Acknowledgments
+
+- **Anthropic** - Claude Haiku 3 AI model
+- **React Team** - React framework
+- **Vite Team** - Lightning-fast build tool
+- **Community** - Feedback and testing
+
+---
+
+## 📞 Support
+
+### Issues & Bugs
+
+Open an issue on GitHub with:
+- Description of the problem
+- Steps to reproduce
+- Browser console output (F12 → Console)
+- Expected vs actual behavior
+
+### Questions
+
+- Check this README first
+- Review SETUP_GUIDE.md
+- Check browser console for errors
+- Verify API key is valid
+
+---
+
+## 🔮 Roadmap
+
+### Planned Features
+
+- [ ] Multi-world management
+- [ ] Historical playback
+- [ ] Export simulation data
+- [ ] Custom agent classes
+- [ ] Mod support
+- [ ] Multiplayer (shared worlds)
+- [ ] Advanced analytics
+- [ ] Mobile app
+
+---
+
+## ⚡ Performance Tips
+
+1. **Reduce Agents:** Start with smaller populations (50-100 agents)
+2. **Slow Tick Rate:** Increase `TICK_MS` in App.jsx
+3. **Limit Timeline:** Only keep last 50 events
+4. **Batch Updates:** Agents process in groups
+
+---
+
+## 🎓 Learning Resources
+
+### Understanding the Simulation
+
+- Each tick = 18 seconds real time = 1 in-world hour
+- 24 ticks = 1 in-world day
+- Agents reason based on:
+  - Current conditions
+  - Personal sentiment
+  - Recent memory
+  - Class position
+  - World events
+
+### Condition Impact Examples
+
+**High Taxes + Low Welfare:**
+- Businesses struggle
+- Crime increases
+- Sentiment drops
+- Capital flight
+
+**High Education + High Healthcare:**
+- Long-term prosperity
+- Delayed benefits
+- Population growth
+- Innovation
+
+**High Surveillance + High Policing:**
+- Crime drops (short-term)
+- Authoritarian drift
+- Trust decay
+- Underground movements
+
+---
+
+## 🌟 Credits
+
+**Developed by:** Claw City Team  
+**AI Model:** Anthropic Claude 3.5 Haiku  
+**Framework:** React + Vite  
+**Design:** Custom dark theme inspired by modern dashboards  
+**Icons:** Professional SVG graphics  
+
+---
+
+## 📖 Version History
+
+### v1.0.0 (Current)
+- ✅ Claude Haiku 3 integration
+- ✅ Flexible NLP chatbot (50+ aliases)
+- ✅ Professional dark theme design
+- ✅ SVG icon system for agent classes
+- ✅ Population dynamics system
+- ✅ Settings dropdown with agent list
+- ✅ Molt Chat social platform
+- ✅ 25 adjustable conditions
+- ✅ EigenCompute TEE support
+- ✅ Complete documentation
+
+---
+
+**Welcome to Claw City. Set conditions. Watch civilization evolve.**
+
+🌍 🤖 ⚙️
